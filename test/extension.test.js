@@ -1,15 +1,22 @@
-const assert = require('assert');
-
-// You can import and use all API from the 'vscode' module
-// as well as import your extension to test it
-const vscode = require('vscode');
-// const myExtension = require('../extension');
+import assert from 'assert';
+import * as vscode from 'vscode';
 
 suite('Extension Test Suite', () => {
 	vscode.window.showInformationMessage('Start all tests.');
 
-	test('Sample test', () => {
-		assert.strictEqual(-1, [1, 2, 3].indexOf(5));
-		assert.strictEqual(-1, [1, 2, 3].indexOf(0));
+	test('API test', async () => {
+		// Wait for the server to start (it starts on activation)
+		// It activates on onStartupFinished, but since we are running tests,
+		// we might need to manually trigger activation.
+		const ext = vscode.extensions.getExtension('undefined_publisher.cline-sync');
+		if (!ext.isActive) {
+			await ext.activate();
+		}
+		
+		// Make a request to our express server
+		const response = await fetch('http://localhost:37333/api/cline');
+		const json = await response.json();
+		assert.strictEqual(json.status, 'Cline Sync API is running');
 	});
 });
+

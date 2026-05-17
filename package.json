@@ -10,16 +10,10 @@
   "categories": [
     "Other"
   ],
-  "activationEvents": [],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "main": "./extension.js",
-  "contributes": {
-    "commands": [
-      {
-        "command": "cline-sync.helloWorld",
-        "title": "Hello World"
-      }
-    ]
-  },
   "scripts": {
     "lint": "eslint .",
     "pretest": "npm run lint",
@@ -34,7 +28,11 @@
     "eslint": "^9.39.3"
   },
   "dependencies": {
+    "@ai-sdk/google": "^3.0.73",
     "@cline/sdk": "^0.0.41",
-    "dotenv": "^17.4.2"
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1"
   }
 }
+
